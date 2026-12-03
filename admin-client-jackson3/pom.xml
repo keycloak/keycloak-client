@@ -15,7 +15,9 @@
     <description>Jackson 3 provider for the Keycloak Admin REST Client. Use this instead of keycloak-admin-client when your application uses Jackson 3.</description>
 
     <properties>
-        <maven.compiler.release>17</maven.compiler.release>
+        <maven.compiler.source>${java.adapter.jackson3.minimum.version}</maven.compiler.source>
+        <maven.compiler.target>${java.adapter.jackson3.minimum.version}</maven.compiler.target>
+        <maven.compiler.release>${java.adapter.jackson3.minimum.version}</maven.compiler.release>
     </properties>
 
     <dependencies>

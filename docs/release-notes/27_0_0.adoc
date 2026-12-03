@@ -1,0 +1,3 @@
+= OpenJDK 8 support removed
+
+OpenJDK 8 support has been removed, and the minimum OpenJDK version required is now OpenJDK 11.

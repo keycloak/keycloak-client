@@ -39,6 +39,9 @@
         <asciidoctor.plugin.version>1.5.8</asciidoctor.plugin.version>
         <freemarker.version>2.3.32</freemarker.version>
 
+        <java.adapter.minimum.version>11</java.adapter.minimum.version>
+        <java.adapter.jackson3.minimum.version>17</java.adapter.jackson3.minimum.version> <!-- Jackson 3 requires OpenJDK 17+ -->
+
         <!-- Quarkus aligned versions -->
         <resteasy.version>6.2.15.Final</resteasy.version>
         <com.fasterxml.jackson.version>2.21.2</com.fasterxml.jackson.version>
@@ -61,9 +64,9 @@
 
         <!-- Maven Plugins -->
         <maven.version>3.9.8</maven.version>
-        <maven.compiler.source>8</maven.compiler.source>
-        <maven.compiler.target>8</maven.compiler.target>
-        <maven.compiler.release>8</maven.compiler.release>
+        <maven.compiler.source>${java.adapter.minimum.version}</maven.compiler.source>
+        <maven.compiler.target>${java.adapter.minimum.version}</maven.compiler.target>
+        <maven.compiler.release>${java.adapter.minimum.version}</maven.compiler.release>
         <maven.plugins.version>3.11.0</maven.plugins.version>
         <replacer.plugin.version>1.4.1</replacer.plugin.version>
         <central.publishing.plugin.version>0.11.0</central.publishing.plugin.version>

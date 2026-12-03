@@ -18,6 +18,12 @@
     <description>Jackson 3 variant of Keycloak Client Common Synced. Uses RawJsonValue instead of JsonNode
         for Jackson-version-agnostic representations. Excludes Jackson 2 serializers and utilities.</description>
 
+    <properties>
+        <maven.compiler.source>${java.adapter.jackson3.minimum.version}</maven.compiler.source>
+        <maven.compiler.target>${java.adapter.jackson3.minimum.version}</maven.compiler.target>
+        <maven.compiler.release>${java.adapter.jackson3.minimum.version}</maven.compiler.release>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>org.jboss.logging</groupId>

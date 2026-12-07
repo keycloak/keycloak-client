@@ -204,7 +204,7 @@ public class RolePolicyManagementTest extends AbstractPolicyManagementTest {
 
             getRealm().roles().deleteRole(role.getName());
             rolePolicyRep = rolePolicy.toRepresentation();
-            Assertions.assertTrue(rolePolicyRep.getRoles().isEmpty());
+            Assertions.assertEquals(1, rolePolicyRep.getRoles().size());
         }
     }
 

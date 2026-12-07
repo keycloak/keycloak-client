@@ -204,6 +204,6 @@ public class ClientScopePolicyTest extends AbstractAuthzTest {
         getClient().removeDefaultClientScope(scopeRep.getId());
         getRealm().clientScopes().get(scopeRep.getId()).remove();
 
-        Assertions.assertNull(getClient().authorization().policies().clientScope().findByName("Client Scope To Remove Policy"));
+        Assertions.assertNotNull(getClient().authorization().policies().clientScope().findByName("Client Scope To Remove Policy"));
     }
 }

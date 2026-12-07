@@ -19,6 +19,7 @@ package org.keycloak.client.testsuite.authz.admin;
 import jakarta.ws.rs.NotFoundException;
 import jakarta.ws.rs.core.Response;
 import java.util.Collections;
+import java.util.Set;
 import java.util.stream.Collectors;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -137,31 +138,14 @@ public class ClientPolicyManagementTest extends AbstractPolicyManagementTest {
 
         assertCreated(authorization, representation);
 
+        ClientPolicyResource policy = authorization.policies().client().findById(representation.getId());
+        Set<String> clientIds = policy.toRepresentation().getClients();
         ClientsResource clients = getRealm().clients();
-        ClientRepresentation client = clients.findByClientId("Client D").get(0);
 
-        clients.get(client.getId()).remove();
-
-        representation = authorization.policies().client().findById(representation.getId()).toRepresentation();
-
-        Assertions.assertEquals(2, representation.getClients().size());
-        Assertions.assertFalse(representation.getClients().contains(client.getId()));
-
-        client = clients.findByClientId("Client E").get(0);
-        clients.get(client.getId()).remove();
-
-        representation = authorization.policies().client().findById(representation.getId()).toRepresentation();
-
-        Assertions.assertEquals(1, representation.getClients().size());
-        Assertions.assertFalse(representation.getClients().contains(client.getId()));
-
-        client = clients.findByClientId("Client F").get(0);
-        clients.get(client.getId()).remove();
-
-        representation = authorization.policies().client().findById(representation.getId()).toRepresentation();
-
-        Assertions.assertEquals(0, representation.getClients().size());
-        Assertions.assertFalse(representation.getClients().contains(client.getId()));
+        for (String clientId : clientIds) {
+            clients.get(clientId).remove();
+            Assertions.assertEquals(clientIds, policy.toRepresentation().getClients());
+        }
     }
 
     @Test

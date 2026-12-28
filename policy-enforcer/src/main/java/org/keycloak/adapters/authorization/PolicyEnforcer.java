@@ -403,11 +403,30 @@ public class PolicyEnforcer {
         }
 
         try {
-            return URI.create(relativePath).normalize().getPath().equals(accessDeniedPath);
+            // Collapse repeated slashes before URI parsing: java.net.URI reads a leading "//"
+            // as a network-path reference (authority + path), so "//host/" would normalize to
+            // path "/" and match a deny page configured as "/".
+            return URI.create(collapseSlashes(relativePath)).normalize().getPath().equals(accessDeniedPath);
         } catch (IllegalArgumentException e) {
             LOGGER.debugf(e, "failed to parse relative path [%s]", relativePath);
             return false;
         }
+    }
+
+    private String collapseSlashes(String path) {
+        int end = path.length();
+        for (int i = 0; i < end; i++) {
+            char ch = path.charAt(i);
+            if (ch == '?' || ch == '#') {
+                end = i;
+                break;
+            }
+        }
+        String pathOnly = path.substring(0, end);
+        while (pathOnly.contains("//")) {
+            pathOnly = pathOnly.replace("//", "/");
+        }
+        return pathOnly + path.substring(end);
     }
 
     private boolean hasResourceScopePermission(MethodConfig methodConfig, Permission permission) {

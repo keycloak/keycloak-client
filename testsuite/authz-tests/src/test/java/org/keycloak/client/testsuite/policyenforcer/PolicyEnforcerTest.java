@@ -230,6 +230,23 @@ public class PolicyEnforcerTest extends AbstractAuthzTest {
     }
 
     @Test
+    public void testOnDenyRedirectToBypassViaLeadingDoubleSlash() {
+        PolicyEnforcer policyEnforcer = AuthzTestUtils.createPolicyEnforcer("enforcer-on-deny-redirect-root.json", false);
+        String token = doLoginAndGetAccessToken();
+
+        AuthzTestUtils.TestResponse response = new AuthzTestUtils.TestResponse();
+        // java.net.URI parses "//admin/" as authority "admin" with path "/", matching the deny page "/".
+        AuthorizationContext context = policyEnforcer.enforce(AuthzTestUtils.createHttpRequest("//admin/", token), response);
+        assertFalse(context.isGranted());
+        assertEquals(302, response.getStatus());
+        assertEquals("/", response.getHeaders().getOrDefault("Location", Collections.emptyList()).get(0));
+
+        context = policyEnforcer.enforce(AuthzTestUtils.createHttpRequest("/api/resourceb", token), response.clear());
+        assertFalse(context.isGranted());
+        assertEquals(302, response.getStatus());
+    }
+
+    @Test
     public void testNotAuthenticatedDenyUnmapedPath() {
         PolicyEnforcer policyEnforcer = AuthzTestUtils.createPolicyEnforcer("enforcer-bearer-only.json", true);
 
